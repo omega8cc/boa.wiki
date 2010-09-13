@@ -2,6 +2,6 @@ Welcome to the nginx-for-drupal wiki.
 
 It is now a place for all-in-one Ubuntu/Debian compatible install scripts for an easy deployment of complete Aegir hosting base environment - a good start for your own custom work.
 
-articles:
+h2. articles:
 
 "working behind a firewall":http://wiki.github.com/omega8cc/nginx-for-drupal/working-behind-a-firewall
