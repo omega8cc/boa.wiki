@@ -1,0 +1,1 @@
+Welcome to the nginx-for-drupal wiki!
