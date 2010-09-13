@@ -1,1 +1,5 @@
 Welcome to the nginx-for-drupal wiki!!!
+
+As explained in "Nginx now properly supported in Aegir":http://groups.drupal.org/node/81339 post on the g.d.o, "this recipe":http://github.com/omega8cc/nginx-for-drupal will be considered deprecated, however it will be updated for up to Aegir 0.4-alpha8 full compatibility.
+
+It will be also a place for one-in-all Debian compatible install scripts for an easy deployment of complete Aegir hosting base environment - a good start for your custom work. Stay tuned!
