@@ -2,8 +2,8 @@ I have created a couple of utility scripts to upgrade the server and Octopus ins
 # Upgrade server / master aegir environment.
 
 Currently to upgrade the server one has to follow the directions in [the upgrade text file](https://github.com/omega8cc/nginx-for-drupal/blob/master/docs/UPGRADE.txt).  As this is not necessarily a frequent task I found myself continually referring to this text file to copy and paste the commands.  These commands are relatively simple so I thought I would create a bash script to automate this so all I had to do was run the bash script.  Code as follows:
-``
-#!/bin/bash
+`
+``#!/bin/bash``
 ### Small script tobackup and  fetch latest BARRACUDA script replace email address and run script
 # Filename upgrade-server.sh
 # Backup old script in case of issues
