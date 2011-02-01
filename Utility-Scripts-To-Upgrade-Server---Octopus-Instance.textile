@@ -15,7 +15,9 @@ cd; sed -i 's/notify@omega8.cc/admin@mydomain.com/' BARRACUDA.sh.txt
 # Run BARRACUDA script
 cd; bash BARRACUDA.sh.txt</code></pre>
 
-Save the above script in a file called "upgrade-server.sh" and everytime you want to upgrade the server issue the command <pre><code>bash upgrade-server.sh</code></pre> and then follow the usual prompts for the BARRACUDA script when it is run.
+Save the above script in a file called "upgrade-server.sh" and everytime you want to upgrade the server issue the command
+<pre><code>bash upgrade-server.sh</code></pre> 
+and then follow the usual prompts for the BARRACUDA script when it is run.
 
 *Upgrade Octopus aegir environment.*
 
