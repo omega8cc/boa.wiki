@@ -4,4 +4,5 @@ It is now a place for all-in-one Ubuntu/Debian compatible install scripts for an
 
 h2. articles:
 
-"working behind a firewall":http://wiki.github.com/omega8cc/nginx-for-drupal/working-behind-a-firewall
+"Working behind a firewall":http://wiki.github.com/omega8cc/nginx-for-drupal/working-behind-a-firewall
+"Exposing Solr service for remote sites":https://github.com/omega8cc/nginx-for-drupal/wiki/Solr-as-service-for-external-site
