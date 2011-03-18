@@ -7,4 +7,4 @@ h2. articles:
 "Working behind a firewall":http://wiki.github.com/omega8cc/nginx-for-drupal/working-behind-a-firewall
 "Exposing Solr service for remote sites":https://github.com/omega8cc/nginx-for-drupal/wiki/Solr-as-service-for-external-site
 
-Use "chrome":https://chrome.google.com/webstore/detail/oaianekphgmiibhdffnoimngeolnailp?hl=en-US to view the issue cue easily with out having to click more. more. more.. 
+Use "chrome":https://chrome.google.com/webstore/detail/oaianekphgmiibhdffnoimngeolnailp?hl=en-US to view the issue queue easily with out having to click more. more. more.. 
