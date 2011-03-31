@@ -3,6 +3,7 @@ Uninstalling your Aegir Octopus Instance
 Adapted from Uninstalling Aegir: [[http://community.aegirproject.org/uninstalling]]
 
 Wiki page created from following comments:
+
 [[https://github.com/omega8cc/nginx-for-drupal/issues/75#issue/75/comment/432885]]
 [[https://github.com/omega8cc/nginx-for-drupal/issues/#issue/233]]
 
