@@ -14,7 +14,7 @@ Below are the steps to completely remove all traces of Octopus from your server.
 
 Ideally, you would delete all sites and all platforms from the system first. That would take care of deleting all databases and users. But this can take some time and is annoying, so we provide instructions on how to destroy everything.
 
-WARNING
+# WARNING
 
 Obviously if you have any sites and platforms currently managed by Octopus, you would want to move them out of the /data/disk/o1 before you delete it! Ensure you have set up your sites and platforms elsewhere, with nginx conf files etc in their typical locations, or at least out of harm's way before attempting this.
 
@@ -22,7 +22,7 @@ WARNING: Performing these steps will remove the Octopus instance from your serve
 
 Run these commands as a privileged user (such as root). We assume your Octopus installation resides in /data/disk/o1.
 
-Backup
+### Backup
 
 You probably want to backup everything up to /var/backups/ before trashing it,
 
@@ -30,7 +30,7 @@ Backup all you need to keep from the /data/disk/o1 directory.
 
 Backup your database server, we'll be also destroying that.
 
-Destroying the data
+### Destroying the data
 
 Octopus manages three types of data:
 
@@ -38,15 +38,15 @@ Octopus manages three types of data:
 * site and platform files
 * site databases
 
-Trashing configuration files
+### Trashing configuration files
 ```
 rm -r /var/aegir/config/server_master/nginx/platform.d/o1.conf
 ```
-Trashing site and platform files
+### Trashing site and platform files
 ```
 rm -r /data/disk/o1/*
 ```
-Drop the databases and db users
+### Drop the databases and db users
 
 There are no generic instructions for this, since every system differs. Essentially you can perform this within a MySQL shell
 ```
@@ -72,16 +72,16 @@ FLUSH PRIVILEGES;
 ```
 Consult the GRANT and DROP documentation from MySQL for more information.
 Removing everything
-Remove the Octopus user's crontab
+### Remove the Octopus user's crontab
 ```
 crontab -r -u o1
 ```
-Delete the Octopus user
+### Delete the Octopus user
 ```
 userdel o1
 ```
 This will also remove the user from the www-data group.
-Remove the user from sudoers
+### Remove the user from sudoers
 ```
 visudo
 ```
@@ -90,5 +90,8 @@ Remove the lines that look something like
 o1 ALL=NOPASSWD: /etc/init.d/
 ```
 Save and exit the file.
-Restart nginx when you have completed this process:
+
+### Restart nginx 
+```
 service nginx restart
+```
