@@ -85,6 +85,7 @@ This will also remove the user from the www-data group.
 ```
 visudo
 ```
+
 Remove the lines that look something like
 ```
 o1 ALL=NOPASSWD: /etc/init.d/
