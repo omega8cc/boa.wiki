@@ -40,7 +40,7 @@ Octopus manages three types of data:
 
 ### Trashing configuration files
 ```
-rm -r /var/aegir/config/server_master/nginx/platform.d/o1.conf
+rm /var/aegir/config/server_master/nginx/platform.d/o1.conf
 ```
 ### Trashing site and platform files
 ```
