@@ -84,6 +84,7 @@ This will also remove the user from the www-data group.
 ### Delete the Octopus FTP user
 ```
 userdel o1.ftp
+rm -r /home/o1.ftp/
 ```
 ### Remove the user from sudoers
 ```
