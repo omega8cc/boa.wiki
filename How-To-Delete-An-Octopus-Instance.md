@@ -44,7 +44,7 @@ rm /var/aegir/config/server_master/nginx/platform.d/o1.conf
 ```
 ### Trashing site and platform files
 ```
-rm -r /data/disk/o1/*
+rm -r /data/disk/o1/
 ```
 ### Drop the databases and db users
 
