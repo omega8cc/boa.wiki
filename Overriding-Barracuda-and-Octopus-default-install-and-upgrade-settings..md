@@ -22,7 +22,7 @@ The <strong> .octopus.cnf </strong> contains two parts:
 
 Also as <a href="http://groups.drupal.org/user/1318074"> defiantbyte  </a> points out:
 Along with the User variable you need to also comment out the _DOMAIN variable or else it will point the o1 domain at the o2 aegir instance.
-
-<strong> UPDATE: </strong>
+<hr>
+<strong> UPDATE: </strong><br>
 As suggested by <a href="http://groups.drupal.org/user/1318074"> defiantbyte, </a> the octopus.cnf file will now be created per Octopus instance, which in return solves the issue of needing to comment out the _USER and _DOMAIN variables.
 Related issue: http://drupal.org/node/1366564
