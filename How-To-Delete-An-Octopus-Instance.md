@@ -101,3 +101,6 @@ Save and exit the file.
 ```
 service nginx restart
 ```
+
+### Remove the .o1.octopus.cnf
+rm -f ~/.o1.octopus.cnf
