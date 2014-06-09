@@ -41,7 +41,12 @@ Octopus manages three types of data:
 ### Trashing configuration files
 ```
 rm /var/aegir/config/server_master/nginx/platform.d/o1.conf
+rm /opt/php55/etc/pool.d/o1.conf
+rm /opt/php54/etc/pool.d/o1.conf
+rm /opt/php53/etc/pool.d/o1.conf
 ```
+(Check for other possible php versions in /opt/php* folders.)
+
 ### Trashing site and platform files
 ```
 rm -r /data/disk/o1/
