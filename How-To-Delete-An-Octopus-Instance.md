@@ -49,6 +49,7 @@ rm /opt/php53/etc/pool.d/o1.conf
 
 ### Trashing site and platform files
 ```
+chattr -i /data/disk/o1/.drush/php.ini
 rm -r /data/disk/o1/
 ```
 ### Drop the databases and db users
