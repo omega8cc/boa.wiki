@@ -51,6 +51,8 @@ rm /opt/php53/etc/pool.d/o1.conf
 ```
 chattr -i /data/disk/o1/.drush/php.ini
 rm -r /data/disk/o1/
+chattr -i /home/o1.ftp   #ignore all warnings that appear and continue to the next command
+rm -r /home/o1.ftp
 ```
 ### Drop the databases and db users
 
