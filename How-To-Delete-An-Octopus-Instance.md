@@ -51,6 +51,8 @@ rm /opt/php53/etc/pool.d/o1.conf
 ```
 chattr -i /data/disk/o1/.drush/php.ini
 rm -r /data/disk/o1/
+chattr -Ri /home/o1.ftp   # Ignore all warnings that may appear.
+rm -r /home/o1.ftp/
 ```
 ### Drop the databases and db users
 
@@ -90,8 +92,6 @@ This will also remove the user from the www-data group.
 ### Delete the Octopus FTP user
 ```
 userdel o1.ftp
-chattr -Ri /home/o1.ftp   # Ignore all warnings that may appear.
-rm -r /home/o1.ftp/
 ```
 ### Remove the user from sudoers
 ```
