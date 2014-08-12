@@ -8,4 +8,4 @@ You can configure your /etc/crontab to run automated system-only updates. To run
 
 Barracuda will send the update report to the e-mail address defined as _MY_EMAIL in your /root/.barracuda.cnf file.
 
-You can configure it to run when you wish, of course, like every Mondey, every day, etc. Try to keep it running either before midnight or after 5 AM, to avoid collisions with other cron tasks.
+You can configure it to run when you wish, of course, like every Monday, every day, etc. Try to keep it running either before midnight or after 5 AM, to avoid collisions with other cron tasks.
