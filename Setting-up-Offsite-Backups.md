@@ -8,10 +8,10 @@ But this does not protect against a hacked server where everything is deleted. O
 
 The CRON file looks like this
 
-> `>#!/bin/bash`
-> `>echo Started `date` >> /tmp/sync-backups.log`
-> `>find /data/disk/o1/backups/ -type f -maxdepth 1 -exec bash "/root/tools/move-to-s3.sh" "{}" \;`
-> `>echo Finished `date` >> /tmp/sync-backups.log`
+> #!/bin/bash
+> echo Started `date` >> /tmp/sync-backups.log
+> find /data/disk/o1/backups/ -type f -maxdepth 1 -exec bash "/root/tools/move-to-s3.sh" "{}" \;
+> echo Finished `date` >> /tmp/sync-backups.log`
 
 It finds all files in the backup folder and runs another script. Then appends a date to a file in /tmp so I can see when it ran.
 
