@@ -1,6 +1,6 @@
 BOA already has a backup system that creates copies of files in 
 
-`/data/disk/o1/backups/`
+> /data/disk/o1/backups/
 
 But this is on the same disk as the main site. It will not maintain backups if the primary disk fails. As a solution to this, I have created a new persistent drive and mounted it to that folder. At least then, if there is a failure on the primary drive, the backups are safe.
 
