@@ -52,3 +52,5 @@ common:
     useShell: False
     usePty: False
 ```
+
+We use this in production for more than a year now but not all features are very well documented. If you need support please bug us in the issue queues on github :)
