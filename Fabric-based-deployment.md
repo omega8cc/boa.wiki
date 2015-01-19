@@ -20,7 +20,17 @@ _Install_
 2. We recommend adding fabalicious as a submodule to your project. Downloading it somewhere would work of course work too. The fabalicious folder shouldn't be accesible since yaml configuration holds sensitive information. 
     git submodule add https://github.com/stmh/fabalicious.git
 3. Create an fabfile.yaml
+```
+name: Olympics Backend
+deploymentModule: oh_deploy # http://dcycleproject.org/blog/44/what-site-deployment-module
 
+useShell: False
+usePty: false
+
+common:
+  deployment:
+    # custom commands to add on deployment
+    - "drush vset devel_rebuild_theme_registry FALSE"
   live:
     host: o1234567890.v11.lon.host1.biz
     port: 22
@@ -41,3 +51,4 @@ _Install_
     supportsInstalls: false
     useShell: False
     usePty: False
+```
