@@ -7,7 +7,7 @@ _Simple command example_
 Which will log into your 'live' instance create a DB backup, run a git pull, drush updb, feature revert and cache clear. All the things you wanna do when deploying new stuff.
 
 
-_More advanced usage but just one of a lot features_
+_More advanced usage but just one of many features_
 
     fab config:local copyFrom:live
 
@@ -23,7 +23,7 @@ _Install_
     pip install pyyaml  
     ```
  
-2. We recommend adding fabalicious as a submodule to your project. Downloading it somewhere would work of course work too. The fabalicious folder shouldn't be accesible since yaml configuration may contain sensitive information. 
+2. We recommend adding fabalicious as a submodule to your project. Downloading the zip file would work of course work too. The fabalicious folder shouldn't be accesible since the yaml configuration may contain sensitive information. 
 
     ```
     git submodule add https://github.com/stmh/fabalicious.git
@@ -35,7 +35,7 @@ _Install_
      name: YOURPROJECT
      deploymentModule: YOURPROJECT_deploy # http://dcycleproject.org/blog/44/what-site-deployment-module
 
-     useShell: False
+     useShell: false
      usePty: false
 
      common:
