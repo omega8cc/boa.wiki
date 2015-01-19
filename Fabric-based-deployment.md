@@ -21,8 +21,8 @@ _Install_
     git submodule add https://github.com/stmh/fabalicious.git
 3. Create an fabfile.yaml
 ```
-name: Olympics Backend
-deploymentModule: oh_deploy # http://dcycleproject.org/blog/44/what-site-deployment-module
+name: YOURPROJECT
+deploymentModule: YOURPROJECT_deploy # http://dcycleproject.org/blog/44/what-site-deployment-module
 
 useShell: False
 usePty: false
