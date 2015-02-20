@@ -4,7 +4,7 @@ There are two primary installation choices:
 * a root, barracuda-level install -- ```/var/www/piwik```
 * a user, octopus-level install -- ```/data/disk/o1/static/piwik```
 
-### barracuda-level install
+#### barracuda-level install
 
 A. Create Piwik database and user (replace r7Mp2c77 with desired password):
 ```sql
@@ -76,7 +76,7 @@ E. Browse to piwik.example.com and complete [The 5-minute Piwik Installation](ht
 
 
 
-### octopus-level install
+#### octopus-level install
 
 A. Create Piwik database and user (replace r7Mp2c77 with desired password):
 ```sql
