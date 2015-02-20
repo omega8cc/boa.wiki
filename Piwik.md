@@ -32,14 +32,13 @@ $ chown -R www55:www-data /var/www/piwik
 ```
 
 C. Create Nginx vhost at /var/aegir/config/server_master/nginx/vhost.d/piwik.example.com
-Replace YO.UR.AEGIR.IP with your Aegir Barracuda main IP address.
 ```
 ###
 ### Piwik Web Analytics Redirect to HTTPS.
 ###
 server {
   listen                       *:80;
-  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  server_name                  piwik.example.com;
   rewrite ^ https://$host$request_uri? permanent;
 }
 ###
@@ -52,7 +51,7 @@ server {
   limit_conn                   limreq 555;
   ### access live
   listen                       *:443 ssl spdy;
-  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  server_name                  piwik.example.com;
   root                         /var/www/piwik;
   index                        index.php index.html;
   ssl                          on;
@@ -104,14 +103,13 @@ $ chown -R www55:www-data /data/disk/o1/static/piwik
 ```
 
 C. Create Nginx vhost at /var/aegir/config/server_master/nginx/vhost.d/piwik.example.com
-Replace YO.UR.AEGIR.IP with your Aegir Octopus main IP address.
 ```
 ###
 ### Piwik Web Analytics Redirect to HTTPS.
 ###
 server {
   listen                       *:80;
-  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  server_name                  piwik.example.com;
   rewrite ^ https://$host$request_uri? permanent;
 }
 ###
@@ -124,7 +122,7 @@ server {
   limit_conn                   limreq 555;
   ### access live
   listen                       *:443 ssl spdy;
-  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  server_name                  piwik.example.com;
   root                         /data/disk/o1/static/piwik;
   index                        index.php index.html;
   ssl                          on;
