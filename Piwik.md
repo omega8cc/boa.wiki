@@ -1,0 +1,147 @@
+### How to use Piwik Free Web Analytics Software with BOA
+
+There are two primary installation choices: 
+* a root, barracuda-level install -- ```/var/www/piwik```
+* a user, octopus-level install -- ```/data/disk/o1/static/piwik```
+
+### barracuda-level install
+
+A. Create Piwik database and user (replace r7Mp2c77 with desired password):
+```sql
+CREATE DATABASE `piwik` /*!40100 COLLATE 'utf8_general_ci' */;
+
+CREATE USER 'piwik'@'localhost' IDENTIFIED BY 'r7Mp2c77';
+GRANT USAGE ON *.* TO 'piwik'@'localhost';
+GRANT SELECT, EXECUTE, SHOW VIEW, ALTER, ALTER ROUTINE, CREATE, CREATE ROUTINE, CREATE TEMPORARY TABLES, CREATE VIEW, DELETE, DROP, EVENT, INDEX, INSERT, REFERENCES, TRIGGER, UPDATE, LOCK TABLES  ON `piwik`.* TO 'piwik'@'localhost';
+CREATE USER 'piwik'@'127.0.0.1' IDENTIFIED BY 'r7Mp2c77';
+GRANT USAGE ON *.* TO 'piwik'@'127.0.0.1';
+GRANT EXECUTE, SELECT, SHOW VIEW, ALTER, ALTER ROUTINE, CREATE, CREATE ROUTINE, CREATE TEMPORARY TABLES, CREATE VIEW, DELETE, DROP, EVENT, INDEX, INSERT, REFERENCES, TRIGGER, UPDATE, LOCK TABLES  ON `piwik`.* TO 'piwik'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
+
+B. Download Piwik
+```
+$ cd /var/www/
+$ wget http://builds.piwik.org/piwik.zip
+$ extract piwik.zip
+$ rm -rf piwik.zip "How to install Piwik.html"
+```
+Note the php version utilized by your master Aegir instance, chive, and cgp. If PHP 5.5, then use www55 in the next step.  For PHP 5.3, use www53 and so on. 
+```
+$ chown -R www55:www-data /var/www/piwik
+```
+
+C. Create Nginx vhost at /var/aegir/config/server_master/nginx/vhost.d/piwik.example.com
+Replace YO.UR.AEGIR.IP with your Aegir Barracuda main IP address.
+```
+###
+### Piwik Web Analytics Redirect to HTTPS.
+###
+server {
+  listen                       *:80;
+  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  rewrite ^ https://$host$request_uri? permanent;
+}
+###
+### Piwik Web Analytics HTTPS Only.
+###
+server {
+  include                      fastcgi_params;
+  fastcgi_param                SCRIPT_FILENAME $document_root$fastcgi_script_name;
+  fastcgi_param                HTTPS on;
+  limit_conn                   limreq 555;
+  ### access live
+  listen                       *:443 ssl spdy;
+  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  root                         /var/www/piwik;
+  index                        index.php index.html;
+  ssl                          on;
+  ssl_certificate              /etc/ssl/private/nginx-wild-ssl.crt;
+  ssl_certificate_key          /etc/ssl/private/nginx-wild-ssl.key;
+  ssl_session_timeout          5m;
+  ssl_protocols                TLSv1 TLSv1.1 TLSv1.2;
+  ssl_ciphers                  EECDH+ECDSA+AESGCM:EECDH+aRSA+AESGCM:EECDH+ECDSA+SHA384:EECDH+ECDSA+SHA256:EECDH+aRSA+SHA384:EECDH+aRSA+SHA256:EECDH:EDH+aRSA:!aNULL:!eNULL:!LOW:!3DES:!MD5:!EXP:!PSK:!SRP:!DSS:!RC4;
+  ssl_prefer_server_ciphers    on;
+  keepalive_timeout            70;
+  if ($is_crawler) {
+    return 403;
+  }
+  include                      /var/aegir/config/includes/nginx_compact_include.conf;
+}
+```
+
+D. Restart Nginx with `service nginx reload` or `service nginx restart`. Done!
+
+E. Browse to piwik.example.com and complete [The 5-minute Piwik Installation](http://piwik.org/docs/installation/#the-5-minute-piwik-installation)
+
+
+
+### octopus-level install
+
+A. Create Piwik database and user (replace r7Mp2c77 with desired password):
+```sql
+CREATE DATABASE `piwik` /*!40100 COLLATE 'utf8_general_ci' */;
+
+CREATE USER 'piwik'@'localhost' IDENTIFIED BY 'r7Mp2c77';
+GRANT USAGE ON *.* TO 'piwik'@'localhost';
+GRANT SELECT, EXECUTE, SHOW VIEW, ALTER, ALTER ROUTINE, CREATE, CREATE ROUTINE, CREATE TEMPORARY TABLES, CREATE VIEW, DELETE, DROP, EVENT, INDEX, INSERT, REFERENCES, TRIGGER, UPDATE, LOCK TABLES  ON `piwik`.* TO 'piwik'@'localhost';
+CREATE USER 'piwik'@'127.0.0.1' IDENTIFIED BY 'r7Mp2c77';
+GRANT USAGE ON *.* TO 'piwik'@'127.0.0.1';
+GRANT EXECUTE, SELECT, SHOW VIEW, ALTER, ALTER ROUTINE, CREATE, CREATE ROUTINE, CREATE TEMPORARY TABLES, CREATE VIEW, DELETE, DROP, EVENT, INDEX, INSERT, REFERENCES, TRIGGER, UPDATE, LOCK TABLES  ON `piwik`.* TO 'piwik'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
+
+B. Download Piwik
+```
+$ cd /data/disk/o1/static
+$ wget http://builds.piwik.org/piwik.zip
+$ extract piwik.zip
+$ rm -rf piwik.zip "How to install Piwik.html"
+```
+Note the php version utilized by your octopus Aegir instance and Drupal sites. If PHP 5.5, then use www55 in the next step.  For PHP 5.3, use www53 and so on. 
+```
+$ chown -R www55:www-data /data/disk/o1/static/piwik
+```
+
+C. Create Nginx vhost at /var/aegir/config/server_master/nginx/vhost.d/piwik.example.com
+Replace YO.UR.AEGIR.IP with your Aegir Octopus main IP address.
+```
+###
+### Piwik Web Analytics Redirect to HTTPS.
+###
+server {
+  listen                       *:80;
+  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  rewrite ^ https://$host$request_uri? permanent;
+}
+###
+### Piwik Web Analytics HTTPS Only.
+###
+server {
+  include                      fastcgi_params;
+  fastcgi_param                SCRIPT_FILENAME $document_root$fastcgi_script_name;
+  fastcgi_param                HTTPS on;
+  limit_conn                   limreq 555;
+  ### access live
+  listen                       *:443 ssl spdy;
+  server_name                  piwik.example.com YO.UR.AEGIR.IP;
+  root                         /data/disk/o1/static/piwik;
+  index                        index.php index.html;
+  ssl                          on;
+  ssl_certificate              /etc/ssl/private/nginx-wild-ssl.crt;
+  ssl_certificate_key          /etc/ssl/private/nginx-wild-ssl.key;
+  ssl_session_timeout          5m;
+  ssl_protocols                TLSv1 TLSv1.1 TLSv1.2;
+  ssl_ciphers                  EECDH+ECDSA+AESGCM:EECDH+aRSA+AESGCM:EECDH+ECDSA+SHA384:EECDH+ECDSA+SHA256:EECDH+aRSA+SHA384:EECDH+aRSA+SHA256:EECDH:EDH+aRSA:!aNULL:!eNULL:!LOW:!3DES:!MD5:!EXP:!PSK:!SRP:!DSS:!RC4;
+  ssl_prefer_server_ciphers    on;
+  keepalive_timeout            70;
+  if ($is_crawler) {
+    return 403;
+  }
+  include                      /data/disk/o1/config/includes/nginx_compact_include.conf;
+}
+```
+
+D. Restart Nginx with `service nginx reload` or `service nginx restart`. Done!
+
+E. Browse to piwik.example.com and complete [The 5-minute Piwik Installation](http://piwik.org/docs/installation/#the-5-minute-piwik-installation)
