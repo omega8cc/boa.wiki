@@ -1,4 +1,4 @@
-Welcome to the nginx-for-drupal wiki.
+Welcome to the omega8cc/boa wiki.
 
 It is now a place for all-in-one Ubuntu/Debian compatible install scripts for an easy deployment of complete Aegir hosting base environment - a good start for your own custom work.
 
