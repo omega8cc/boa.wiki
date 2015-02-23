@@ -149,3 +149,21 @@ server {
 D. Restart Nginx with `service nginx reload` or `service nginx restart`. Done!
 
 E. Browse to piwik.example.com and complete [The 5-minute Piwik Installation](http://piwik.org/docs/installation/#the-5-minute-piwik-installation)
+
+### Enable GeoIP in Piwik options
+Piwik can display location information using GeoIP. In order enable it one must add these lines:
+```
+fastcgi_param GEOIP_ADDR $remote_addr;
+fastcgi_param GEOIP_COUNTRY_CODE $geoip_country_code;
+fastcgi_param GEOIP_COUNTRY_NAME $geoip_country_name;
+fastcgi_param GEOIP_REGION $geoip_region;
+fastcgi_param GEOIP_REGION_NAME $geoip_region_name;
+fastcgi_param GEOIP_CITY $geoip_city;
+fastcgi_param GEOIP_AREA_CODE $geoip_area_code;
+fastcgi_param GEOIP_LATITUDE $geoip_latitude;
+fastcgi_param GEOIP_LONGITUDE $geoip_longitude;
+fastcgi_param GEOIP_POSTAL_CODE $geoip_postal_code;
+fastcgi_param GEOIP_ORGANIZATION $geoip_org;
+```
+to the vhosts file (both on plain and SSL directives).
+Then, in Piwik's administration the *GeoIP (HTTP Server Module)* option should be available for selection.
