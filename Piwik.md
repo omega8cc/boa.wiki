@@ -8,6 +8,7 @@ Notes:
 * The sample nginx vhost force HTTPS only. Piwik does not like self-signed certificates so you'll either need a valid certificate (replace wildcard crt and key with your own) and dedicated IP (replace *:80 and *:443 with YO.UR.EXTRA.IP1:80 and YO.UR.EXTRA.IP1:443, respectively) or can use something like Cloudflare to get a free SSL certificate. Alternatively, you can remove the `rewrite ^ https://$host$request_uri? permanent;` rule and allow HTTP traffic. This will require some additional nginx vhost config, but most of this can just be reused from the 443 section (ie, fastcgi_param, limit_conn, root, index, and include).
 * The sample nginx vhost also assumes you have installed SPDY Nginx support via `_NGINX_SPDY=YES`. If you do not have SPDY, simply remove `spdy` from the example nginx vhost listen directive. 
 * The sample nginx vhost leverages an existing BOA include file. You may wish to create your own instead. https://github.com/perusio/piwik-nginx has a useful set of example configuration files for Nginx and Piwik. 
+* You can see the original issue and discussion about Piwik under BOA here: https://github.com/omega8cc/boa/issues/531
 
 #### barracuda-level install
 
