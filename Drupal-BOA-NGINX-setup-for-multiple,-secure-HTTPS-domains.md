@@ -9,6 +9,8 @@ It is important to keep in-mind several rules when creating or modifying custom 
 
     You can also create separate config files in pre.d/, but you must use safe filenames, like pre.d/z_foo.com_ssl.conf to make sure they will be loaded after pre.d/nginx_wild_ssl.conf
 
+    Restart NGINX to see your changes take effect. As root: "service nginx reload"
+
 1. Only one wildcard HTTPS domain is possible on the server. This is denoted as: server_name    _; 
 
     The wildcard server {} with server_name _; must be listed first (not last).
