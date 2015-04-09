@@ -53,6 +53,8 @@ chattr -i /data/disk/o1/.drush/php.ini
 rm -r /data/disk/o1/
 chattr -Ri /home/o1.ftp   # Ignore all warnings that may appear.
 rm -r /home/o1.ftp/
+chattr -Ri /home/o1.web   # Ignore all warnings that may appear.
+rm -r /home/o1.web/
 ```
 ### Drop the databases and db users
 
@@ -89,9 +91,10 @@ crontab -r -u o1
 userdel o1
 ```
 This will also remove the user from the www-data group.
-### Delete the Octopus FTP user
+### Delete the Octopus FTP and web user
 ```
 userdel o1.ftp
+userdel o1.web
 ```
 ### Remove the user from sudoers
 ```
