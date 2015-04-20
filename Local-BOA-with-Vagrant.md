@@ -1,0 +1,68 @@
+1. Do follow instructions from Docs. Do not try other options. (https://github.com/omega8cc/boa/blob/master/docs/INSTALL.txt#L81). If you want to use the same octopus name with the live server be careful here as you have to us this name on the installation commands.
+2. Run installer only with ***up-stable** argument. Hope you have the same option on the live server (if you need synchronized servers).
+3. Use **Debian 7 (Wheezy) 64x** vagrant box (or latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla.
+4. Use at least 2GB RAM for the vm.
+5. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up` to 
+6. Do not use Vagrant Synced folders. You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead.
+7. Optional. *Disable backups* at all on your local BOA. Default vm size is 40GB and you may run out of space.
+
+Here is an example **Vagrantfile** with the above instructions applied.
+
+```ruby
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# All Vagrant configuration is done below. The "2" in Vagrant.configure
+# configures the configuration version (we support older styles for
+# backwards compatibility). Please don't change it unless you know what
+# you're doing.
+Vagrant.configure(2) do |config|
+  # The most common configuration options are documented and commented below.
+  # For a complete reference, please see the online documentation at
+  # https://docs.vagrantup.com.
+
+  # Every Vagrant development environment requires a box. You can search for
+  # boxes at https://atlas.hashicorp.com/search.
+  config.vm.box = "wheezy64"
+  # BOA needs a vanilla box.
+  config.vm.box_url = "https://dl.dropboxusercontent.com/s/xymcvez85i29lym/vagrant-debian-wheezy64.box"
+
+  # Disable automatic box update checking. If you disable this, then
+  # boxes will only be checked for updates when the user runs
+  # `vagrant box outdated`. This is not recommended.
+  config.vm.box_check_update = true
+  config.vbguest.auto_update = true
+  
+  # Set guest OS
+  config.vm.guest = :debian
+  
+  # Config ssh settings
+  config.ssh.username = "root"
+  config.ssh.password = 'MY_PASWWORD'
+  config.ssh.insert_key = true
+  config.ssh.private_key_path = "~/.ssh/id_rsa"
+  config.ssh.forward_agent = true
+
+  # Create a forwarded port mapping which allows access to a specific port
+  # within the machine from a port on the host machine. In the example below,
+  # accessing "localhost:8080" will access port 80 on the guest machine.
+  config.vm.network "forwarded_port", guest: 80, host: 8080
+  config.vm.network "forwarded_port", guest: 3306, host: 3306
+
+  # Create a private network, which allows host-only access to the machine
+  # using a specific IP.
+  # Example of local ip: 192.168.44.42
+  config.vm.network "private_network", ip: "192.168.44.42"
+
+  # Create a public network, which generally matched to bridged network.
+  # config.vm.network "public_network"
+
+  # Provider-specific configuration so you can fine-tune various
+  # backing providers for Vagrant.
+  config.vm.provider "virtualbox" do |vb|
+  #   vb.gui = true
+  		vb.memory = "2048"
+  end
+  
+end
+```
