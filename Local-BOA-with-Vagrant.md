@@ -4,7 +4,7 @@
 4. Use **Debian 7 (Wheezy) 64x** vagrant box (or latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla.
 5. Use at least 2GB RAM for the vm.
 6. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up` to 
-7. Do not use Vagrant Synced folders. You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead.
+7. Do NOT use [Vagrant Synced folders](http://docs.vagrantup.com/v2/synced-folders/basic_usage.html). You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead.
 8. Optional. *Disable backups* at all on your local BOA. Default vm size is 40GB and you may run out of space.
 
 Here is an example **Vagrantfile** with the above instructions applied.
