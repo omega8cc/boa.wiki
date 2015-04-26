@@ -15,6 +15,7 @@
 192.168.44.42 chive.aegir.local
 ```
 ## Optional steps.
+1. Disable **changing passwords** after every update. See how to at https://github.com/omega8cc/boa/blob/master/docs/ctrl/system.ctrl.
 1. Disable [CSF (firewall)](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt) from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there. It will not be enabled by default.
 2. *Disable backups* at all on your local Aegir Octopus. Default vm size is 40GB and you may run out of space.
 3. Change local BOA timezone (eg using command `tzselect` as root) so local server reports match your local time.
