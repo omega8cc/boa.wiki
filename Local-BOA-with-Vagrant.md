@@ -5,8 +5,8 @@
 5. Use at least 2GB RAM for the vm.
 6. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up`. Also, notice that the default password `vagrant` for **root** will change after BOA install.
 7. Do NOT use [Vagrant Synced folders](http://docs.vagrantup.com/v2/synced-folders/basic_usage.html). You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead.
-8. Optional. Disable [CSF (firewall)](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt) from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there.
-9. Optional. *Disable backups* at all on your local BOA. Default vm size is 40GB and you may run out of space.
+8. Optional. Disable [CSF (firewall)](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt) from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there. It will not be enabled by default.
+9. Optional. *Disable backups* at all on your local Aegir Octopus. Default vm size is 40GB and you may run out of space.
 10. Optional. Change local BOA timezone (eg using command `tzselect` as root).
 
 Here is an example **Vagrantfile** with the above instructions applied.
