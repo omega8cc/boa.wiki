@@ -1,7 +1,7 @@
 1. Read all the instructions here before starting.
 2. Do follow instructions from Docs: **[Installing BOA locally](https://github.com/omega8cc/boa/blob/master/docs/INSTALL.txt#L81)**. Do not try other options. I did it and I regret it! If you want to use the _same octopus name_ with the live server be careful here as you have to us this name on the installation commands.
 3. Run installer only with ***up-stable** argument. Hope you have the same option on the live server (if you need synchronized servers).
-4. Use **Debian 7 (Wheezy) 64x** vagrant box (or latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla.
+4. Use **Debian 7 (Wheezy) 64x** vagrant box (or latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla. Do not run updates on `vagrant up`.
 5. Use at least 2GB RAM for the vm.
 6. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up` to 
 7. Do NOT use [Vagrant Synced folders](http://docs.vagrantup.com/v2/synced-folders/basic_usage.html). You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead.
@@ -31,8 +31,8 @@ Vagrant.configure(2) do |config|
   # Disable automatic box update checking. If you disable this, then
   # boxes will only be checked for updates when the user runs
   # `vagrant box outdated`. This is not recommended.
-  config.vm.box_check_update = true
-  config.vbguest.auto_update = true
+  config.vm.box_check_update = false
+  config.vbguest.auto_update = false
   
   # Set guest OS
   config.vm.guest = :debian
