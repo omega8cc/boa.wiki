@@ -8,7 +8,7 @@
 7. Do NOT use [Vagrant Synced folders](http://docs.vagrantup.com/v2/synced-folders/basic_usage.html). You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead.
 8. Add the BOA entries to your **hosts** file (eg for Debian, /etc/hosts):
 ```
-# Local BOA (Barracuda## Optional.+Octopus+Aegir) running on local ip 192.168.44.42
+# Local BOA running on local ip 192.168.44.42
 192.168.44.42 aegir.local
 192.168.44.42 sub.aegir.local
 192.168.44.42 o1.sub.aegir.local
