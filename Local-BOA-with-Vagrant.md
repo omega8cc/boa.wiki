@@ -39,7 +39,7 @@ Vagrant.configure(2) do |config|
   
   # Config ssh settings
   config.ssh.username = "root"
-  config.ssh.password = 'MY_PASWWORD'
+  config.ssh.password = 'vagrant'
   config.ssh.insert_key = true
   config.ssh.private_key_path = "~/.ssh/id_rsa"
   config.ssh.forward_agent = true
