@@ -3,9 +3,11 @@
 3. Run installer only with ***up-stable** argument. Hope you have the same option on the live server (if you need synchronized servers). Eg `boa in-stable local my@email [OCTOPUS_NAME]`.
 4. Use **Debian 7 (Wheezy) 64x** vagrant box (or latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla. Do not run updates on `vagrant up`.
 5. Use at least 2GB RAM for the vm.
-6. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up` to 
+6. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up`. Also, notice that the default password `vagrant` for **root** will change after BOA install.
 7. Do NOT use [Vagrant Synced folders](http://docs.vagrantup.com/v2/synced-folders/basic_usage.html). You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead.
-8. Optional. *Disable backups* at all on your local BOA. Default vm size is 40GB and you may run out of space.
+8. Disable `[CSF](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt)` from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there.
+9. Optional. *Disable backups* at all on your local BOA. Default vm size is 40GB and you may run out of space.
+10. Optional. Change local BOA timezone (eg using command `tzselect` as root).
 
 Here is an example **Vagrantfile** with the above instructions applied.
 
