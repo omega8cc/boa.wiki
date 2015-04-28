@@ -1,4 +1,4 @@
-## Basic steps.
+## Basic steps
 1. Read all the instructions here before starting.
 2. Do follow instructions from Docs: **[Installing BOA locally](https://github.com/omega8cc/boa/blob/master/docs/INSTALL.txt#L81)**. Do not try other options. I did it and I regret it! If you want to use the _same octopus name_ with the live server be careful here as you have to us this name on the installation commands.
 3. Run installer only with ***up-stable** argument. Hope you have the same option on the live server (if you need synchronized servers). Eg `boa in-stable local my@email [OCTOPUS_NAME]`.
@@ -14,7 +14,7 @@
 192.168.44.42 o1.sub.aegir.local
 192.168.44.42 chive.aegir.local
 ```
-## Optional steps.
+## Optional steps
 1. Disable **changing passwords** after every update. See how to at https://github.com/omega8cc/boa/blob/master/docs/ctrl/system.ctrl.
 1. Disable [CSF (firewall)](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt) from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there. It will not be enabled by default.
 2. *Disable backups* at all on your local Aegir Octopus. Default vm size is 40GB and you may run out of space.
@@ -79,4 +79,23 @@ Vagrant.configure(2) do |config|
   end
   
 end
+```
+
+## Common Issues
+1. System Updates/Upgrades. After system updates/upgrades local BOA may loose the DNS settings for Aegir master. If you have errors like:
+```
+BOA [09:10:40] ==> UPGRADE A: FATAL ERROR: DNS looks broken for aegir.local
+BOA [09:10:40] ==> UPGRADE A: FATAL ERROR: Aborting AegirSetupA installer NOW!
+```
+
+```
+BOA [09:11:44] ==> ERROR: o1.sub.aegir.local doesn't point to your IP: 127.0.1.1
+BOA [09:11:44] ==> Please make sure you have a valid A record in your DNS
+BOA [09:11:44] ==> It is also possible that DNS change didn't propagate yet
+```
+
+add a dns entry at the BOA /etc/hosts file:
+
+```
+127.0.1.1 aegir.local o1.sub.aegir.local
 ```
