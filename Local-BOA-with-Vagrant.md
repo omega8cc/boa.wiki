@@ -94,7 +94,7 @@ BOA [09:11:44] ==> Please make sure you have a valid A record in your DNS
 BOA [09:11:44] ==> It is also possible that DNS change didn't propagate yet
 ```
 
-add a dns entry at the BOA /etc/hosts file:
+add a DNS entry at the BOA ***/etc/hosts*** file (assuming you use a Debian vagrant box):
 
 ```
 127.0.1.1 aegir.local o1.sub.aegir.local
