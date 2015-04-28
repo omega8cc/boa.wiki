@@ -1,7 +1,7 @@
 ## Basic steps
 1. Read all the instructions here before starting.
 2. Do follow instructions from Docs: **[Installing BOA locally](https://github.com/omega8cc/boa/blob/master/docs/INSTALL.txt#L81)**. Do not try other options. I did it and I regret it! If you want to use the _same octopus name_ with the live server be careful here as you have to us this name on the installation commands.
-3. Run installer only with ***up-stable*** option. Hope you have the same option on the live server (if you need synchronized servers). Eg `boa in-stable local my@email`.
+3. Run installer only with **up-stable** option. Hope you have the same option on the live server (if you need synchronized servers). Eg `boa in-stable local my@email`.
 4. Use **Debian 7 (Wheezy) 64x** vagrant box (or latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla. Do not run updates on `vagrant up`.
 5. Use at least 2GB RAM for the vm.
 6. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up`. Also, notice that the default password `vagrant` for **root** will change after BOA install.
@@ -17,9 +17,10 @@
 ## Optional steps
 1. Disable **changing passwords** after every update. See how to at https://github.com/omega8cc/boa/blob/master/docs/ctrl/system.ctrl.
 2. Disable [CSF (firewall)](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt) from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there. It will not be enabled by default.
-3. *Disable backups* at all on your local Aegir Octopus. Default vm size is 40GB and you may run out of space.
+3. **Disable backups** at all on your local Aegir Octopus. Default vm size is 40GB and you may run out of space.
 4. Change local BOA timezone (eg using command `tzselect` or `dpkg-reconfigure tzdata` as root) so local server reports match your local time.
 
+## Vagrantfile
 Here is an example **Vagrantfile** with the above instructions applied.
 
 ```
@@ -98,13 +99,13 @@ BOA [09:11:44] ==> Please make sure you have a valid A record in your DNS
 BOA [09:11:44] ==> It is also possible that DNS change didn't propagate yet
 ```
 
-add a DNS entry at the BOA ***/etc/hosts*** file (assuming you use a Debian vagrant box):
+add a DNS entry at the BOA **/etc/hosts** file (assuming you use a Debian vagrant box):
 
 ```
 127.0.1.1 aegir.local o1.sub.aegir.local chive.aegir.local
 ```
 
-2) ***403 error on Chive domain*** (https://chive.aegir.local)
+2) **403 error on Chive domain** (https://chive.aegir.local)
 
-If you get an access denied error (403) while trying to access Chive domain on local BOA you may need to alter the ***chive vhost configuration file*** at ```/var/aegir/config/server_master/nginx/vhost.d/chive.aegir.local``` and add an ```allow all;``` entry.
+If you get an access denied error (403) while trying to access Chive domain on local BOA you may need to alter the **chive vhost configuration file** at ```/var/aegir/config/server_master/nginx/vhost.d/chive.aegir.local``` and add an ```allow all;``` entry.
 Notice that in order to access Chive you must be logged into the local BOA with ssh otherwise you will get a 403 error anyway (See more at https://omega8.cc/how-to-use-chive-manager-323).
