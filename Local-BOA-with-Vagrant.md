@@ -18,7 +18,7 @@
 1. Disable **changing passwords** after every update. See how to at https://github.com/omega8cc/boa/blob/master/docs/ctrl/system.ctrl.
 1. Disable [CSF (firewall)](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt) from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there. It will not be enabled by default.
 2. *Disable backups* at all on your local Aegir Octopus. Default vm size is 40GB and you may run out of space.
-3. Change local BOA timezone (eg using command `tzselect` as root) so local server reports match your local time.
+3. Change local BOA timezone (eg using command `tzselect` or `dpkg-reconfigure tzdata` as root) so local server reports match your local time.
 
 Here is an example **Vagrantfile** with the above instructions applied.
 
@@ -97,5 +97,5 @@ BOA [09:11:44] ==> It is also possible that DNS change didn't propagate yet
 add a DNS entry at the BOA ***/etc/hosts*** file (assuming you use a Debian vagrant box):
 
 ```
-127.0.1.1 aegir.local o1.sub.aegir.local
+127.0.1.1 aegir.local o1.sub.aegir.local chive.aegir.local
 ```
