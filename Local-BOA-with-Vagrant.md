@@ -83,13 +83,15 @@ end
 ```
 
 ## Common Issues
-1. **DNS after System Updates/Upgrade**s.
+1) **DNS after System Updates/Upgrades**.
+
 After system updates/upgrades local BOA may loose the DNS settings for Aegir master as also as for the additional software. If you have errors like:
+
 ```
 BOA [09:10:40] ==> UPGRADE A: FATAL ERROR: DNS looks broken for aegir.local
 BOA [09:10:40] ==> UPGRADE A: FATAL ERROR: Aborting AegirSetupA installer NOW!
 ```
-
+or
 ```
 BOA [09:11:44] ==> ERROR: o1.sub.aegir.local doesn't point to your IP: 127.0.1.1
 BOA [09:11:44] ==> Please make sure you have a valid A record in your DNS
@@ -102,5 +104,7 @@ add a DNS entry at the BOA ***/etc/hosts*** file (assuming you use a Debian vagr
 127.0.1.1 aegir.local o1.sub.aegir.local chive.aegir.local
 ```
 
-2. 403 error on Chive domain (https://chive.aegir.local)
+2) ***403 error on Chive domain*** (https://chive.aegir.local)
+
 If you get an access denied error (403) while trying to access Chive domain on local BOA you may need to alter the ***chive vhost configuration file*** at ```/var/aegir/config/server_master/nginx/vhost.d/chive.aegir.local``` and add an ```allow all;``` entry.
+Notice that in order to access Chive you must be logged into the local BOA with ssh otherwise you will get a 403 error anyway (See more at https://omega8.cc/how-to-use-chive-manager-323).
