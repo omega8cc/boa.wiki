@@ -1,4 +1,4 @@
-## Examples
+## Example of using Vagrant
 
 - [tbfisher/vagrant-boa](https://github.com/tbfisher/vagrant-boa)
 
@@ -73,15 +73,20 @@ Vagrant.configure(2) do |config|
   # using a specific IP.
   # Example of local ip: 192.168.44.42
   config.vm.network "private_network", ip: "192.168.44.42"
+  # plugin https://github.com/cogitatio/vagrant-hostsupdater
+  config.hostsupdater.aliases = [
+    # aegir installer will create these entries on host machine
+    'aegir.local'
+    'sub.aegir.local'
+    'o1.sub.aegir.local',
+    'chive.aegir.local',
+    # Any sites that may be installed via aegir. Eg.
+    'dev.example.com',
+  ]
 
-  # Create a public network, which generally matched to bridged network.
-  # config.vm.network "public_network"
-
-  # Provider-specific configuration so you can fine-tune various
-  # backing providers for Vagrant.
+  # Provider-specific configuration so you can fine-tune various backing providers for Vagrant.
   config.vm.provider "virtualbox" do |vb|
-  #   vb.gui = true
-  		vb.memory = "2048"
+  	vb.memory = "2048"
   end
   
 end
