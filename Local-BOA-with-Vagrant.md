@@ -10,9 +10,9 @@
 5. Use at least 2GB RAM for the vm.
 6. Important. SSH user must be **root**! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up`. Also, notice that the default password `vagrant` for **root** will change after BOA install.
 7. Do NOT use [Vagrant Synced folders](http://docs.vagrantup.com/v2/synced-folders/basic_usage.html). You could use **nfs** with **vagrant-bindfs** so you can change owner/permissions but I recommend you to not sync files at all with Vagrant. You may have a too many problems with permissions and owner of folders. Use **sftp** instead. If you insist to use nfs you should only sync the folders of /modules, /themes, /libraries of each project and not the folders of group www-data.
-8. Add the BOA entries to your **hosts** file (eg for Debian, /etc/hosts):
+8. Add the BOA entries to your **hosts** file (eg for Debian, /etc/hosts). You may also use a vagrant plugin like https://github.com/cogitatio/vagrant-hostsupdater to do this automatically.
 ```
-# Local BOA running on local ip 192.168.44.42
+# Local BOA running on host ip 192.168.44.42
 192.168.44.42 aegir.local
 192.168.44.42 sub.aegir.local
 192.168.44.42 o1.sub.aegir.local
@@ -25,10 +25,9 @@
 4. Change local BOA timezone (eg using command `tzselect` or `dpkg-reconfigure tzdata` as root) so local server reports match your local time.
 
 ## Vagrantfile
-Here is an example **Vagrantfile** with the above instructions applied.
+Here is an example **Vagrantfile** with the above instructions applied. Notice that no provisioner is included.
 
 ```
-ruby
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
@@ -43,9 +42,10 @@ Vagrant.configure(2) do |config|
 
   # Every Vagrant development environment requires a box. You can search for
   # boxes at https://atlas.hashicorp.com/search.
-  config.vm.box = "wheezy64"
+  config.vm.box = "Debian Wheezy 7.6 amd64 (Minimal + VirtualBox Guest Additions 4.3.16, 2014.09.28)"
   # BOA needs a vanilla box.
-  config.vm.box_url = "https://dl.dropboxusercontent.com/s/xymcvez85i29lym/vagrant-debian-wheezy64.box"
+  # We got this from http://www.vagrantbox.es. Other boxes may work fine also.
+  config.vm.box_url = "https://github.com/jose-lpa/packer-debian_7.6.0/releases/download/1.0/packer_virtualbox-iso_virtualbox.box"
 
   # Disable automatic box update checking. If you disable this, then
   # boxes will only be checked for updates when the user runs
@@ -56,12 +56,10 @@ Vagrant.configure(2) do |config|
   # Set guest OS
   config.vm.guest = :debian
   
-  # Config ssh settings
-  config.ssh.username = "root"
-  config.ssh.password = 'vagrant'
-  config.ssh.insert_key = true
-  config.ssh.private_key_path = "~/.ssh/id_rsa"
-  config.ssh.forward_agent = true
+  # IMPORTANT! Enable login as root after running the BOA installer.
+  # Because BOA will remove vagrant user fro the system!
+  #config.ssh.username = "root"
+  #config.ssh.password = 'vagrant'
 
   # Create a forwarded port mapping which allows access to a specific port
   # within the machine from a port on the host machine. In the example below,
@@ -76,12 +74,12 @@ Vagrant.configure(2) do |config|
   # plugin https://github.com/cogitatio/vagrant-hostsupdater
   config.hostsupdater.aliases = [
     # aegir installer will create these entries on host machine
-    'aegir.local'
-    'sub.aegir.local'
+    'aegir.local',
+    'sub.aegir.local',
     'o1.sub.aegir.local',
     'chive.aegir.local',
     # Any sites that may be installed via aegir. Eg.
-    'dev.example.com',
+    #'dev.example.com',
   ]
 
   # Provider-specific configuration so you can fine-tune various backing providers for Vagrant.
