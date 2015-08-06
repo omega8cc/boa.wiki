@@ -48,7 +48,7 @@ Then stop the vm (`vagrant halt`), edit the Vagrantfile and uncomment these line
 ## Optional steps
 1. Disable **changing passwords** after every update. See how to at https://github.com/omega8cc/boa/blob/master/docs/ctrl/system.ctrl.
 2. Disable [CSF (firewall)](https://github.com/omega8cc/boa/blob/master/docs/NOTES.txt) from [.barracuda.cnf _XTRAS_LIST](https://github.com/omega8cc/boa/blob/master/docs/cnf/barracuda.cnf#L28) if exists there. It will not be enabled by default.
-3. **Disable backups** at all on your local Aegir Octopus. Default vm size is 40GB and you may run out of space.
+3. **Disable backups** on all of your local Aegir Octopus user-accounts and websites. Default vm size is 40GB and you may run out of space.
 4. Change local BOA timezone (eg using command `tzselect` or `dpkg-reconfigure tzdata` as root) so local server reports match your local time.
 
 ## Vagrantfile
