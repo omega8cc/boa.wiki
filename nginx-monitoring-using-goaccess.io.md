@@ -1,0 +1,32 @@
+https://goaccess.io - real time nginx monitoring
+https://goaccess.io/download + install instructions
+
+Normal run [Terminal output] - goaccess -f /var/log/nginx/access.log 
+
+Web run:
+
+1) cd /var/www
+
+2) mkdir goaccess
+
+3) chmod 775 goaccess
+
+4) chown -R www56:www-data goaccess
+
+5) cd goaccess
+
+6) touch report.html
+
+7) ln -s report.html index.php
+
+8) goaccess -f /var/log/nginx/access.log -o report.html --real-time-html
+
+
+1) cd /var/aegir/config/server_master/nginx/vhost.d
+
+2) copy chive vhost file to a temp file
+
+3) Edit temp file and modify the domain as required.
+
+
+Enjoy realtime nginx monitoring!
