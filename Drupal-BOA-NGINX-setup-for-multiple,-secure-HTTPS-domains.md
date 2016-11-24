@@ -1,3 +1,7 @@
+### DEPRECATED November 24, 2016 because [because the new process implemented by Omega8 is so sweet](https://github.com/omega8cc/boa/blob/master/docs/SSL.txt). This document remains for reference only, and possibly so others can score an A+ at SSL Labs.
+
+====
+
 It is important to keep in-mind several rules when creating or modifying custom HTTPS domains.
 
 
