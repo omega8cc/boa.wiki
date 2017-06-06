@@ -6,7 +6,7 @@
 1. Read all the instructions here before starting.
 2. Do follow instructions from Docs: **[Installing BOA locally](https://github.com/omega8cc/boa/blob/master/docs/INSTALL.txt#L86)**. Do not try other options. I did it and I regret it! If you want to use the _same octopus name_ with the live server be careful here as you have to us this name on the installation commands.
 3. Run installer only with **up-stable** option. Hope you have the same option on the live server (if you need synchronized servers). Eg `boa in-stable local my@email`.
-4. Use **Debian 7 (Wheezy) 64x** vagrant box (or latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla. Do not run updates on `vagrant up`.
+4. Use **[Debian 8 Jessie 64x](https://atlas.hashicorp.com/debian/boxes/jessie64)** vagrant box (see the latest BOA Recommended). This must be as more as it can be a vanilla box. No ruby, no puppet, completely vanilla. Do not run updates on `vagrant up`.
 5. Use at least 2GB RAM for the vm.
 6. Important. SSH user must be **root** after installing BOA! If you use default user **vagrant** you may have errors because BOA does not allow other users to access folders such as /tmp. These folders are used when you run `vagrant up`. So initially run `vagrant up` as user vagrant (default). Login into the vm and change the root password. 
 ```
