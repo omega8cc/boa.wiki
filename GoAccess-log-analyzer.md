@@ -10,7 +10,9 @@ log-format ~h{," } %v [%d:%t %^] "%r" %s %b %^ %^ "%R" "%u" %^ "%^"
 ```
 
 ## Access from the terminal
-Normal run [Terminal output] - goaccess -f /var/log/nginx/access.log
+```
+goaccess -f /var/log/nginx/access.log
+```
 
 ## Access from the browser
 1) cd /var/www
