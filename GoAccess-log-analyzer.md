@@ -21,9 +21,8 @@ Normal run [Terminal output] - goaccess -f /var/log/nginx/access.log
 6) touch report.html
 7) ln -s report.html index.php
 8) goaccess -f /var/log/nginx/access.log -o report.html --real-time-html
-
-1) cd /var/aegir/config/server_master/nginx/vhost.d
-2) copy chive vhost file to a temp file
-3) Edit temp file and modify the domain as required.
+9) cd /var/aegir/config/server_master/nginx/vhost.d
+10) copy adminer vhost file to a goaccess vhost file
+11) Edit file and modify the domain as required.
 
 Enjoy realtime nginx monitoring!
