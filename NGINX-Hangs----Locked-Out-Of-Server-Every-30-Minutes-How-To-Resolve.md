@@ -4,7 +4,7 @@ If you have just created a new server this would be one of the first recommended
 
 If you are the only visitor, you are probably blocked by your proactive anti-DoS system. It blocks access to port 80 for max 30 minutes for every visitor generating more than 299 of latest 300 requests, which is a sign of hammering your website(s) by someone trying to overload your server.
 
-To disable this security guard, edit `/var/xdrago/monitor/check/scan_nginx` and find the following section:
+To disable/modify this security guard, edit `/var/xdrago/monitor/check/scan_nginx` and find the following section:
 ```perl
 if (-e "/root/.hr.monitor.cnf") {
   $default_critnumber = 99;
@@ -12,16 +12,18 @@ if (-e "/root/.hr.monitor.cnf") {
   $default_mode = 1;
 }
 else {
-  $default_critnumber = 299; # Edit this line and the line below to change settings.
+  $default_critnumber = 299; # Edit this line and the line below to change settings. Change to 300 to disable entirely (TODO: fact-check).
   $default_lines = 300;
   $default_mode = 2;
 }
 ```
 
-The file will be executed again after a minute or so (**TODO: factcheck**).
+The file will be executed again after a minute or so (**TODO: fact-check**).
+
+If you're still temporarily blocked, try removing your IP address from files `scan_nginx.archive.log` and `web.log` in `/var/xdrago/monitor/` and run `csf -tr YOURIP`. You should be unblocked after this.
 
 This will resolve a good majority of issues especially if done from the very beginning.
-The down side of this solution is that it turns disables the good stuff of the anti-Dos system. If you would like to keep the protection of the anti-Dos.
+The down side of this solution is that it turns disables the good stuff of the anti-DoS system. If you would like to keep the protection of the anti-DoS.
 
 You can simply add one line in the `/var/xdrago/monitor/check/scan_nginx` file to force your IP address counter to be always "1":
 
