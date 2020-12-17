@@ -23,21 +23,25 @@ The file will be executed again after a minute or so (**TODO: factcheck**).
 This will resolve a good majority of issues especially if done from the very beginning.
 The down side of this solution is that it turns disables the good stuff of the anti-Dos system. If you would like to keep the protection of the anti-Dos.
 
-You can simply add one line in the /var/xdrago/monitor/check/scan_nginx file to force your IP address counter to be always "1":
+You can simply add one line in the `/var/xdrago/monitor/check/scan_nginx` file to force your IP address counter to be always "1":
 
 After this line:
+```perl
 $li_cnt{$VISITOR}++;
+```
 add this:
+```perl
 $li_cnt{$VISITOR} = "1" if ($line =~ /(12.34.56.78)|(98.76.54.32)/);
-
+```
 where "12.34.56.78" and "98.76.54.32" are your white-listed IPs.
 
 Or even shorter, replace that line with:
-
+```perl
 $li_cnt{$VISITOR}++ if ($line !~ /(12.34.56.78)|(98.76.54.32)/);
+```
 
 If you have completed either of the two steps above and your server is still locking you out every 30 min or so. It is most likely that your server has you blacklisted.
 
-Edit these three files hackcheck  hackftp  hackmail located in /var/xdrago/firewall. While editing the file do a search for your IP address and comment out the line.
+Edit these three files `hackcheck` `hackftp` `hackmail` located in `/var/xdrago/monitor/check`. While editing the file do a search for your IP address and comment out the line.
 
-**Feel free to update or edit anything you may see wrong or would make it easier for the next user. **
+**Feel free to update or edit anything you may see wrong or would make it easier for the next user.**
