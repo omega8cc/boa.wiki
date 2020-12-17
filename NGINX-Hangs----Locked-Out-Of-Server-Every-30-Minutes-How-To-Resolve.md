@@ -2,18 +2,28 @@ With the way that Barracuda Aegir is setup there are security measures that are 
 
 If you have just created a new server this would be one of the first recommended steps if you are going to be developing on it.
 
-If you are the only visitor, you are probably blocked by your proactive anti-DoS system. It blocks access to port 80 for max 30 minutes for every visitor generating more than 200 of latest 300 requests, which is a sign of hammering your website(s) by someone trying to overload your server.
+If you are the only visitor, you are probably blocked by your proactive anti-DoS system. It blocks access to port 80 for max 30 minutes for every visitor generating more than 299 of latest 300 requests, which is a sign of hammering your website(s) by someone trying to overload your server.
 
-To disable this security guard, run below commands:
+To disable this security guard, edit `/var/xdrago/monitor/check/scan_nginx` and find the following section:
+```perl
+if (-e "/root/.hr.monitor.cnf") {
+  $default_critnumber = 99;
+  $default_lines = 300;
+  $default_mode = 1;
+}
+else {
+  $default_critnumber = 299; # Edit this line and the line below to change settings.
+  $default_lines = 300;
+  $default_mode = 2;
+}
+```
 
-$ perl -p -i -e "s/(critnumber = 200)/critnumber = 300/g" /var/xdrago/firewall/check/scan_nginx
-
-$ sh /var/xdrago/FireStart
+The file will be executed again after a minute or so (**TODO: factcheck**).
 
 This will resolve a good majority of issues especially if done from the very beginning.
 The down side of this solution is that it turns disables the good stuff of the anti-Dos system. If you would like to keep the protection of the anti-Dos.
 
-You can simply add one line in the /var/xdrago/firewall/check/scan_nginx file to force your IP address counter to be always "1":
+You can simply add one line in the /var/xdrago/monitor/check/scan_nginx file to force your IP address counter to be always "1":
 
 After this line:
 $li_cnt{$VISITOR}++;
